@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ff">
+  <title>Study Day | Your study planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Study Day home"><span class="brand-mark">✳</span><span>study<span class="brand-light">day</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <a class="nav-link active" href="#planner"><span class="nav-icon">▦</span>My planner</a>
+      <a class="nav-link" href="#progress"><span class="nav-icon">◔</span>Progress</a>
+      <div class="sidebar-note"><span class="note-sparkle">✦</span><p>Little by little,<br>you make progress.</p><span class="note-caption">KEEP SHOWING UP</span></div>
+      <div class="sidebar-footer"><span class="online-dot"></span> Your space, your pace</div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar"><div class="breadcrumb">My planner <span>/</span> <strong>Today</strong></div><div class="today-chip"><span class="calendar-icon">▣</span><span id="today-date">Today</span></div></header>
+
+      <section class="welcome" id="planner">
+        <div><p class="eyebrow">YOUR DAILY STUDY PLANNER</p><h1>Make today <span>count.</span></h1><p class="welcome-copy">A little focus goes a long way. What would you like to get done?</p></div>
+        <div class="welcome-art" aria-hidden="true"><span class="art-star">✦</span><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-book">▤</span><span class="art-dot"></span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Today's overview">
+        <article class="summary-card"><div class="summary-top"><span class="summary-icon lavender-icon">▤</span><span class="summary-kicker">TODAY'S TASKS</span></div><div class="summary-value"><strong id="task-count">0</strong><span id="task-count-label">tasks planned</span></div><div class="summary-foot">One step at a time <span>✦</span></div></article>
+        <article class="summary-card"><div class="summary-top"><span class="summary-icon peach-icon">✓</span><span class="summary-kicker">COMPLETED</span></div><div class="summary-value"><strong id="completed-count">0</strong><span>tasks finished</span></div><div class="summary-foot">Look at you go <span>♡</span></div></article>
+        <article class="summary-card progress-summary" id="progress"><div class="summary-top"><span class="summary-icon mint-icon">◔</span><span class="summary-kicker">DAILY PROGRESS</span></div><div class="summary-value"><strong id="progress-value">0%</strong><span>of your plan</span></div><div class="progress-track"><span id="progress-bar"></span></div><div class="summary-foot" id="progress-message">Your day is full of possibility</div></article>
+      </section>
+
+      <section class="planner-card" aria-labelledby="tasks-heading">
+        <div class="section-heading"><div><p class="eyebrow">YOUR FOCUS LIST</p><h2 id="tasks-heading">Today's study plan <span class="heading-sparkle">✦</span></h2></div><span class="date-label" id="full-date">TODAY</span></div>
+        <form id="task-form" class="add-task-form">
+          <label class="sr-only" for="task-input">New study task</label>
+          <span class="input-plus" aria-hidden="true">＋</span><input id="task-input" type="text" maxlength="100" placeholder="Add a study task, big or small..." required>
+          <label class="sr-only" for="task-time">Task time</label><input id="task-time" class="time-input" type="time" aria-label="Optional task time">
+          <button type="submit" class="add-button"><span>＋</span> Add task</button>
+        </form>
+        <div class="list-toolbar"><span id="list-caption">YOUR TASKS <span class="toolbar-count" id="toolbar-count">0</span></span><button id="clear-completed" class="clear-button" type="button">Clear completed</button></div>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        <div class="empty-state" id="empty-state"><div class="empty-icon">✎</div><h3>Your list is a blank page</h3><p>Add your first task and make a plan that feels good.</p></div>
+        <div class="planner-bottom"><span><span class="bottom-sparkle">✦</span> You’ve got this. Keep your focus gentle.</span><span id="remaining-label">0 tasks left</span></div>
+      </section>
+      <footer class="page-footer">Made for your next small win <span>♡</span></footer>
+    </main>
+  </div>
+</body>
+</html>
